@@ -59,7 +59,7 @@ cmp.setup {
     -- Navigation: Down/Up arrows (NO Tab/Shift-Tab)
     ["<Down>"] = cmp.mapping.select_next_item { behavior = cmp.SelectBehavior.Select },
     ["<Up>"] = cmp.mapping.select_prev_item { behavior = cmp.SelectBehavior.Select },
-    
+
     -- Tab: Check Copilot first, then fallback
     ["<Tab>"] = cmp.mapping(function(fallback)
       -- Check Copilot first
@@ -73,21 +73,20 @@ cmp.setup {
       -- No Copilot suggestion, fallback to normal Tab
       fallback()
     end, { "i", "s" }),
-    
+
     -- Shift-Tab: Do nothing (prevent navigation)
     ["<S-Tab>"] = cmp.mapping(function(fallback)
       fallback()
     end, { "i", "s" }),
-    
+
     -- Enter: Accept LSP/cmp suggestion
     ["<CR>"] = cmp.mapping.confirm { select = true },
-    
     -- Other controls
     ["<C-b>"] = cmp.mapping.scroll_docs(-4),
     ["<C-f>"] = cmp.mapping.scroll_docs(4),
     ["<C-Space>"] = cmp.mapping.complete(),
     ["<C-e>"] = cmp.mapping.abort(),
-    
+
     -- Luasnip navigation
     ["<C-]>"] = cmp.mapping(function()
       if luasnip.jumpable(1) then
@@ -125,4 +124,3 @@ vim.schedule(function()
     return "<Tab>"
   end, { expr = true, replace_keycodes = false, silent = true })
 end)
-
